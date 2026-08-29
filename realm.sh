@@ -27,8 +27,8 @@ command -v tar  >/dev/null 2>&1 || { red "缺少 tar, 请先安装";  exit 1; }
 install_binary() {
   local arch tmp bin
   case "$(uname -m)" in
-    x86_64)  arch="x86_64-unknown-linux-gnu"  ;;
-    aarch64) arch="aarch64-unknown-linux-gnu" ;;
+    x86_64)  arch="x86_64-unknown-linux-musl"  ;;
+    aarch64) arch="aarch64-unknown-linux-musl" ;;
     *) red "不支持的架构: $(uname -m)"; exit 1 ;;
   esac
   info "下载 realm (${arch}) ..."
